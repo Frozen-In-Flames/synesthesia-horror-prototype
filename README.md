@@ -12,7 +12,7 @@ The core loop is in place: every noise in the game becomes color, and the monste
 
 | Part | Status |
 | --- | --- |
-| [`unity/`](unity/) | Included: drop-in file set (six C# scripts and one shader), below. |
+| [`unity/`](unity/) | Included: drop-in file set (six C# scripts and one shader), below, plus a complete editor test project in [`unity/project/`](unity/project/) (see the test run). |
 | Unreal | Not yet added. |
 | Godot | Not yet added. |
 
@@ -46,9 +46,22 @@ The Unity part is a drop-in file set for a fresh Unity project, not a complete p
 
 ### Verification status
 
-- The six C# scripts pass a syntax and cross-reference compile check (compiled with the .NET SDK against the Unity API surface they use, on both the desktop/editor and `UNITY_ANDROID` code paths): 0 errors. Cross-checks confirm the wiring described above: the manager and the monster both subscribe to the same `SoundBus` event, the shader's pulse count matches the manager's (12), and the shader global names match the manager's property IDs.
-- The shader was reviewed but not compiled; shader compilation requires the Unity Editor with URP installed.
-- The file set has not yet been imported into a live Unity project or run in an editor. A Unity 6000.0.64f1 editor is present in the test environment, but it has no active license entitlement, so the import test is pending a Unity sign-in.
+- The six C# scripts compile in the real Unity Editor (Unity 6000.0.64f1, URP 17.0.4, XR Interaction Toolkit 3.0.3, OpenXR 1.14.3, AI Navigation 2.0.4): batchmode import and compile finished with exit 0 and 0 C# errors, and `SoundSurface.shader` imported with no shader errors. An earlier static check (the .NET SDK against the Unity API surface, on both the desktop/editor and `UNITY_ANDROID` code paths) also passed with 0 errors, and cross-checks confirm the wiring described above: the manager and the monster both subscribe to the same `SoundBus` event, the shader's pulse count matches the manager's (12), and the shader global names match the manager's property IDs.
+- The file set was then run in the editor in a purpose-built test scene: the shader rendered expanding color waves on the room geometry, and `MonsterHearing` heard the same `SoundBus` events, investigated them, and caught the player, firing `onCaughtPlayer`. Details and video below.
+
+### Editor test run (November 29, 2026)
+
+The complete test project is in [`unity/project/`](unity/project/) (open it with Unity 6000.0.64f1; the scene is `Assets/Scenes/TestScene.unity`). It was assembled by `Assets/Editor/TestSceneBuilder.cs` and driven in Play mode by `Assets/TestHarness/PulseShowcase.cs` and `Assets/Editor/PlayAutomation.cs`. Those three files are test tooling, not game code.
+
+The scene is an enclosed 16 x 12 m room with 3.5 m walls, a ceiling, three floor-to-ceiling pillars and two crates, every surface on a material from `SynesthesiaVR/SoundSurface`, with no lights and black ambient, matching the setup guide above. A NavMesh is baked over the floor. The monster is a capsule with a `NavMeshAgent` and `MonsterHearing`. A plain camera at 1.6 m stands in for the XR Origin and the player; `PlayerFootsteps` and `MicVoiceEmitter` are not used in this scene.
+
+The showcase emits a scripted sequence through `SoundBus.Emit`: a 60 Hz rumble at loudness 1.0 in the far corner, six 150 Hz footsteps at 0.55 crossing the room, a 2400 Hz shriek at 0.28 beside the monster, and a 400 Hz impact at loudness 1.0 at the player's feet. The camera does not move. The monster investigated the sounds, and after the impact it closed the distance (about 5.1 m to 3.0 m in two seconds) and caught the player at 14.99 s, firing `onCaughtPlayer`.
+
+**Video:** [synesthesia-shader-test-run.mp4](https://github.com/Frozen-In-Flames/synesthesia-horror-prototype/releases/download/v0.1.0/synesthesia-shader-test-run.mp4) (26 s, also attached to the v0.1.0 release, with screenshots). The video is a screen recording of the editor Play session, cropped to the Game view. The observed colors match the pitch mapping in `SynesthesiaPulseManager`: violet for the 60 Hz rumble, crimson for the 150 Hz footsteps, and orange with fine trailing ripples for the 400 Hz impact.
+
+**Audio disclosure:** the test environment has no usable live audio capture, so the soundtrack was post-mixed. The showcase synthesizes each scripted sound in code, plays it in the scene at the same position and moment as its `SoundBus` event, and exports the clips; the video soundtrack is those same clips placed at the logged emit timestamps, with volume set by each event's loudness. The monster's own runtime footsteps and growls appear in the video as pulses but are not part of the audio mix.
+
+**Still unproven:** play on a Quest headset (this test used a desktop editor, a plain camera instead of the XR rig, and a software renderer), and assembly by hand in a fresh project following the setup guide.
 
 ## License
 
