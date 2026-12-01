@@ -77,6 +77,20 @@ The showcase emits a scripted sequence through `SoundBus.Emit`: a 60 Hz rumble a
 
 **Video:** [synesthesia-shader-test-run.mp4](https://github.com/Frozen-In-Flames/synesthesia-horror-prototype/releases/download/v0.1.0/synesthesia-shader-test-run.mp4) (26 s, also attached to the v0.1.0 release, with screenshots). The video is a screen recording of the editor Play session, cropped to the Game view. The observed colors match the pitch mapping in `SynesthesiaPulseManager`: violet for the 60 Hz rumble, crimson for the 150 Hz footsteps, and orange with fine trailing ripples for the 400 Hz impact.
 
+**Screenshots from the same run** (frames of the editor Play session; the video and all three images are attached to both the v0.1.0 and v0.2.0 releases):
+
+![Violet wave from the 60 Hz rumble at the far corner](https://github.com/Frozen-In-Flames/synesthesia-horror-prototype/releases/download/v0.1.0/screenshot-rumble-violet-wave.png)
+
+*Violet wave: the 60 Hz rumble expanding across the floor and walls.*
+
+![Orange wave with trailing ripples from the 400 Hz impact at the player's feet](https://github.com/Frozen-In-Flames/synesthesia-horror-prototype/releases/download/v0.1.0/screenshot-impact-orange-wave.png)
+
+*Orange wave: the 400 Hz impact at the player's feet, with fine trailing ripples.*
+
+![The monster investigating the sounds, lit crimson by the 150 Hz footsteps](https://github.com/Frozen-In-Flames/synesthesia-horror-prototype/releases/download/v0.1.0/screenshot-monster-investigating.png)
+
+*The monster investigating, lit crimson by the 150 Hz footsteps crossing the room.*
+
 **Audio disclosure:** the test environment has no usable live audio capture, so the soundtrack was post-mixed. The showcase synthesizes each scripted sound in code, plays it in the scene at the same position and moment as its `SoundBus` event, and exports the clips; the video soundtrack is those same clips placed at the logged emit timestamps, with volume set by each event's loudness. The monster's own runtime footsteps and growls appear in the video as pulses but are not part of the audio mix.
 
 **Still unproven:** play on a Quest headset (this test used a desktop editor, a plain camera instead of the XR rig, and a software renderer), and assembly by hand in a fresh project following the setup guide.
