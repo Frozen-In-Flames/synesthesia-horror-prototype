@@ -19,3 +19,20 @@
 sysinfo.txt
 crashlytics-buildid.txt
 .DS_Store
+
+# Scene-builder markers and editor-automation flags (written at a Unity
+# project's root by the test/demo tooling; outputs, not source)
+testscene-build-ok.txt
+demoscene-build-ok.txt
+run-automation.flag
+layout-ready.txt
+go-play.txt
+play-entered.txt
+showcase-done.txt
+showcase-emits.txt
+showcase-log.txt
+automation-done.txt
+
+# Local captures from editor test runs (release assets are uploaded
+# explicitly; the working folder is not source)
+[Ss]hots/
