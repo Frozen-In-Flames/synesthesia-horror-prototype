@@ -2,7 +2,7 @@
 
 A VR horror prototype in which sound is the only thing that reveals the world, and a blind monster hunts by the same sounds the player sees.
 
-This repository is the whole project, kept as one repo with a separate part per game engine. The Unity part is in `unity/` now; Unreal and Godot parts will be added beside it in their own top-level directories as they are built.
+This repository is the whole project, kept as one repo with a separate part per game engine. The Unity part is in `unity/` and the Unreal part is in `unreal/`; a Godot part will be added beside them in its own top-level directory when it is built.
 
 ## Core loop
 
@@ -13,7 +13,7 @@ The core loop is in place: every noise in the game becomes color, and the monste
 | Part | Status |
 | --- | --- |
 | [`unity/`](unity/) | Included: drop-in file set (six C# scripts and one shader), below, plus a complete editor project in [`unity/project/`](unity/project/) with a playable demo scene builder and automated tests (see the test run and the v0.2.0 section). |
-| Unreal | Not yet added. |
+| [`unreal/`](unreal/) | Included (v0.3.0): drop-in C++ source set for Unreal Engine 5 (six classes, twelve source files) plus the HLSL body for the surface material's Custom node, below. Checked by full read against the Unity design; not yet compiled in an editor (see the Unreal verification status). |
 | Godot | Not yet added. |
 
 ## Unity part
@@ -94,6 +94,28 @@ The showcase emits a scripted sequence through `SoundBus.Emit`: a 60 Hz rumble a
 **Audio disclosure:** the test environment has no usable live audio capture, so the soundtrack was post-mixed. The showcase synthesizes each scripted sound in code, plays it in the scene at the same position and moment as its `SoundBus` event, and exports the clips; the video soundtrack is those same clips placed at the logged emit timestamps, with volume set by each event's loudness. The monster's own runtime footsteps and growls appear in the video as pulses but are not part of the audio mix.
 
 **Still unproven:** play on a Quest headset (this test used a desktop editor, a plain camera instead of the XR rig, and a software renderer), and assembly by hand in a fresh project following the setup guide.
+
+## Unreal part (v0.3.0)
+
+The Unreal part in [`unreal/`](unreal/) is the same design as the Unity part, written against Unreal Engine 5.x APIs in C++: every noise becomes a colored wave painted onto the world, and the monster hunts using the very same noises. It is a drop-in source set for a C++ project, not a plugin and not a complete project. The full setup guide (modules to add in `Build.cs`, how to build the `M_SoundSurface` material around the Custom node, and level setup) is in [`unreal/README.md`](unreal/README.md).
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `unreal/Source/Public/SynesthesiaSubsystem.h` and `Private/SynesthesiaSubsystem.cpp` | The sound bus, a world subsystem. Anything that makes noise calls `EmitSound` in C++ or the static `EmitSoundAt` from Blueprints ("Emit Sound At"); listeners bind to the `OnSound` delegate. Carries the `FSynesthesiaSound` struct (location, loudness 0..1, pitch in Hz, source) and the `ESynesthesiaSource` enum. |
+| `unreal/Source/Public/SynesthesiaManager.h` and `Private/SynesthesiaManager.cpp` | The chromesthesia engine actor. Turns each bus sound into an expanding wave and feeds up to 12 simultaneous pulses to the material through a 25 x 1 RGBA32F texture rewritten each frame: pitch on a log scale (80 to 2500 Hz) sets color, ring width, and ripple fineness; loudness sets travel distance and intensity. Place exactly one in the level. |
+| `unreal/Material/SoundSurface_CustomNode.hlsl` | The body of the Custom node in the `M_SoundSurface` material (Unlit, Opaque, full precision on mobile). Surfaces stay near black until a wave sweeps over them; renders the wave front, a rippled afterglow trail, and a rim boost so silhouettes read in the dark. Its `MAX_PULSES` (12) and `TEX_WIDTH` (25) constants match the manager. |
+| `unreal/Source/Public/SynesthesiaMonster.h` and `Private/SynesthesiaMonster.cpp` | The blind predator, an `ACharacter` driven by an `AAIController` over a NavMesh. Wanders until a bus sound arrives loud enough at its position (default threshold 0.1 after distance falloff), investigates the loudest noise, then stands still and listens. Its own footsteps and growls are emitted through the same bus tagged `ESynesthesiaSource::Monster`, which it ignores, so the player can see it coming. Broadcasts `OnCaughtPlayer` when it gets within catch distance (default 100 cm) of the player camera. |
+| `unreal/Source/Public/SynesthesiaFootstepsComponent.h` and `Private/SynesthesiaFootstepsComponent.cpp` | Makes the player audible: one footstep per stride, louder with speed, quieter when the player physically crouches (head height measured against a traced floor). Tracks the pawn's camera component, so it works with any VR rig, and stays silent on teleports or rig snaps. |
+| `unreal/Source/Public/SynesthesiaMicComponent.h` and `Private/SynesthesiaMicComponent.cpp` | Optional. Turns the player's real voice into in-game sound: captures the microphone with the Audio Capture plugin, applies an RMS noise gate on the game thread from audio-thread peaks, estimates pitch from the zero-crossing rate, and emits a `Voice` sound at the head. On Android (Quest) it requests the `RECORD_AUDIO` permission first. Headphones are recommended so game audio does not feed back into the mic. |
+| `unreal/Source/Public/SynesthesiaImpactComponent.h` and `Private/SynesthesiaImpactComponent.cpp` | Put on a physics-simulating mesh actor (the mesh must be the root): hits above a minimum impact speed emit an `Impact` sound whose loudness scales with impact speed (normal impulse divided by mass), with a cooldown so rolling objects do not spam. Each object has its own pitch (its "note", and therefore its color: cloth about 150, wood about 300, metal about 900, glass about 1800 Hz), so throwable objects work as distractions. |
+
+### Unreal verification status
+
+**Checked by full read (December 5, 2026).** Every file was read end to end and checked against the Unity part's design: the class set maps one to one onto the Unity file set, the manager and HLSL constants agree (12 pulses, 25 texels), the hearing threshold, catch distance, material pitches, and crouch, mic, and impact behavior match the Unity originals, and the files as received are byte-identical to the files in this release (checksums verified at import). The part's own README states its limits plainly: waves pass through walls, only meshes present at BeginPlay are switched to the shared material instance automatically, and mic pitch is a zero-crossing estimate.
+
+**Still unproven:** compilation in an Unreal editor (the source was written without being compiled in the editor, and no Unreal Engine is available in the environment that assembled this release, so no build, editor test run, or Quest play of the Unreal part has happened yet), and assembly by hand in a fresh project following the setup guide. The first editor build is the test that settles both.
 
 ## License
 
