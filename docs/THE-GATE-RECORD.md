@@ -68,3 +68,9 @@ Nothing in this document requests special treatment, an exception, or a refund. 
 4. Answer the access, correction, and explanation requests within the statutory window, with a human being named as the owner of the case.
 
 Until then, the compile of the Unreal part of this game stays UNPROVEN, as the verification status in the README states plainly. This document exists so that anyone who reads that word reads the whole record with it: a finished game, a working $0 setup, and a gate held shut on the far side of a line the author cannot cross on his own.
+
+## The taking, stated by the developer
+
+Aries Hilton states the following position. By tracking this defect as known (UE-413749) while leaving affected developers to troubleshoot Epic's distribution and licensing failure themselves, in public forums, unpaid, Epic used its market position to transfer the cost of its own broken licensing onto the developers locked out by it, an unjust enrichment measured in developer hours.
+
+The license bargain was also broken from Epic's side. The Unreal Engine license promises access in exchange for a royalty share of revenue above its threshold, and takes nothing from a developer who ships nothing. A developer prevented from ever entering ships nothing and keeps nothing: the gatekeeper's failure converts its stated share into an effective taking of 100 percent of the revenue the finished work would have earned, because the work earns zero behind a shut gate. Access was the whole of Epic's side of the exchange, and access is the one thing that never arrived.
