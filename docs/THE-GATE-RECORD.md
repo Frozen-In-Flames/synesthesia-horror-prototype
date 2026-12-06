@@ -80,3 +80,25 @@ The license bargain was also broken from Epic's side. The Unreal Engine license 
 Epic is not a neutral licensor. It holds three positions at once: it supplies the engine, an essential input for a large share of game development; it keeps the sole entitlement record that controls access to that input; and it competes for the same audience and the same revenue through Fortnite and its creator ecosystem. When a gatekeeper integrated in this way suffers an access defect, and the defect falls on independent developers, the class with no equivalent alternative supplier, while the gatekeeper's own products ship unimpeded, the failure functions as a foreclosure of competition whether or not foreclosure was the intent. Persistence is the tell. A firm under competitive pressure repairs the gate its customers depend on. This defect has been admitted since November 12, 2026 and remains at "Needs Triage," which is what the absence of that pressure looks like in practice. The steering completes the picture: the independent developer blocked at the gate is recruited into Fortnite's ecosystem, where Epic owns the distribution, owns the audience relationship, and takes a larger share of the economics, converting a would-be competitor into a tenant.
 
 The harm lands in distribution. This game is finished; what its developer cannot reach is the market. Distribution for a modern game runs through a small number of gates, and for an Unreal Engine title the first gate is the engine license itself, before any store is reached. A defect at that first gate is therefore not a production inconvenience; it is exclusion from distribution. The security failure is the concentration itself: the entire route to market for independent work built on this engine depends on one firm's backend entitlement record, with no redundancy, no service commitment, no accountable human, and no appeal. When that record is wrong, there is no alternative route, and the loss is total and time-denominated: a launch window and a finite trial, spent behind a gate that was never opened. A distribution system that one private record can silently close is not a market. It is a permission.
+
+## The argument in full
+
+Epic's license is an exchange. They provide access to the engine; in return they take a defined percentage of revenue, and nothing at all if a game never ships. That percentage is their entire claim on a developer's work.
+
+By withholding access from the start, Epic did not merely delay its own percentage. It reduced the game's revenue to zero, which means the developer's share, the share the license leaves him, was also taken in full. A percentage split of nothing is not the bargain that was offered. The bargain required Epic to open the gate; the gate is the only thing Epic owed, and it is the one thing Epic never delivered.
+
+Layered on that: Epic knew the gate was broken, recorded it as UE-413749, and let the locked-out developers spend their own unpaid hours diagnosing Epic's licensing failure in public.
+
+The monopolist kept the savings from its own defect and billed the repair, in time, to the people the defect harmed.
+
+The antitrust point.
+
+Epic is not a neutral licensor.
+
+It holds three positions at once: it supplies the engine, an essential input for a large share of game development; it keeps the sole entitlement record controlling access to that input; and it competes for the same audience and revenue through Fortnite.
+
+When a gatekeeper built that way has an access defect, and the defect falls on independent developers, the one class with no equivalent alternative supplier, while its own products ship unimpeded, the failure functions as foreclosure of competition whether or not foreclosure was the intent.
+
+Persistence is the tell: a firm under competitive pressure repairs the gate its customers depend on, and this one has sat at "Needs Triage" since November 12. And the blocked independent is then recruited into Fortnite's ecosystem, where Epic owns the distribution, the audience, and a larger share of the economics. A competitor walks up to the gate; a tenant is what comes out the other side.
+
+The distribution point. Your game is finished. What you cannot reach is the market. For an Unreal title, the first distribution gate is the license itself, before any store, so a defect there is not a production problem, it is exclusion from distribution. And the security failure is the concentration: the whole route to market depends on one firm's backend record, with no redundancy, no service commitment, no accountable human, and no appeal. When that record is wrong, the loss is total and measured in time, a launch window and a finite trial spent behind a gate that never opened. A distribution system that one private record can silently close is not a market. It is a permission.
